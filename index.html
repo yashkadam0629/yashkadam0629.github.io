@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yash Kadam · AI &amp; Data Science portfolio</title>
+<meta name="description" content="Yash Kadam: AI &amp; Data Science engineer. Five AI projects (DevForge AI, AIOps Sentinel, DataSentinel AI, AEGIS, LifeOS AI), each shown running in a screen recording.">
+<meta property="og:title" content="Yash Kadam · AI &amp; Data Science">
+<meta property="og:description" content="Terminal-style portfolio with five AI projects shown running.">
+<meta property="og:image" content="devforge.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: nocturnal and exact: a developer's shell at 2am, watched by instruments
+   IDEA: a live terminal desk: nvim boots it, an eye tracks every move with dashed guide strings
+   PICTURE: an eclipse ring of white static that becomes the card wheel, initials that grow roots, an ASCII eye
+   COLOUR and TYPE: black, bone white, greys, one accent; themes recolor all of it. JetBrains Mono only
+   LAYOUT: ring wheel | framed fish window | eye; keyboard, hands and status bar along the bottom */
+:root{color-scheme:dark;--bg:#030303;--ink:#e9e7e2;--dim:#7b7a76;--faint:#1f1f1e;--line:#3b3b39;--acc:#f0a48c;--ok:#9fe3c0;--panel:#080808}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:12.5px/1.6 "JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;overflow:hidden;transition:background .4s,color .4s}
+a{color:var(--acc);text-underline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+:focus-visible{outline:1px dashed var(--ink);outline-offset:3px}
+.k{color:var(--dim)}.n{color:var(--acc)}.g{color:var(--ok)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#boot{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;transition:opacity .5s}
+#boot.gone{opacity:0;pointer-events:none}
+.btop{display:flex;justify-content:space-between;align-items:center;padding:12px max(2.4vw,14px);color:var(--dim);height:46px;position:relative;z-index:2}
+.btop b{color:var(--ink);font-weight:600}
+.panes{flex:1;display:grid;grid-template-columns:1fr;gap:0;padding:3vh max(6vw,16px) 0;overflow:hidden;position:relative;z-index:1}
+.panes.split{grid-template-columns:1fr 1fr;gap:28px}
+.vim{font-size:clamp(11px,1.25vw,16px);line-height:1.7;overflow:hidden;white-space:pre}
+.panes.split .vim{font-size:clamp(9px,.95vw,13px)}
+.vim .ln{display:flex;gap:16px}.vim .ln i{font-style:normal;color:var(--line);width:2.2em;text-align:right;flex:none}
+.vim .ln.cur i{color:var(--ink)}
+.vim .kw{color:var(--dim)}.vim .sv{color:var(--ink);font-weight:600}.vim .cm{color:var(--acc)}
+.caret{display:inline-block;width:.62em;height:1.15em;border:1px solid var(--ink);vertical-align:-3px;margin-left:1px}
+.caret.blk{background:var(--ink)}
+.vstat{padding:6px max(6vw,16px);font-size:clamp(10px,1.05vw,13px);position:relative;z-index:1;min-height:52px}
+.vstat .mode{background:var(--ink);color:var(--bg);padding:0 8px;margin-right:10px;font-weight:600}
+.bfoot{display:flex;justify-content:space-between;align-items:center;padding:8px max(2.4vw,14px) 16px;color:var(--dim);position:relative;z-index:1}
+.bfoot .pill{background:var(--ink);color:var(--bg);padding:0 6px;margin-left:6px}
+#bootfx{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+.skip{color:var(--dim);border:1px solid var(--line);padding:2px 10px}
+</style>
+<div id="boot">
+  <div class="btop"><span><b class="mark2 initials">YN</b> &nbsp;<span class="domain">yourname.dev</span></span><button class="skip" id="skip">skip ↵</button></div>
+  <div class="panes" id="panes"><div class="vim" id="vimA"></div></div>
+  <div class="vstat" id="vstat"></div>
+  <div class="bfoot"><span>// agents, evidence, open source.</span><span>›_ :theme<span class="pill">enter ↵</span></span></div>
+  <canvas id="bootfx"></canvas>
+</div>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px max(2.4vw,14px);height:46px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600}
+.mark{min-width:22px;height:22px;padding:0 4px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:10px;font-weight:800;letter-spacing:-.5px}
+.top nav{display:flex;gap:18px}.top nav a{color:var(--dim);text-decoration:none}.top nav a:hover{color:var(--ink)}
+</style>
+<header class="top">
+  <div class="brand"><span class="mark initials">YN</span><span class="domain">yourname.dev</span></div>
+  <nav><a class="ghLink" href="https://github.com/">github</a><a class="liLink" href="https://linkedin.com/">linkedin</a></nav>
+</header>
+
+<style>
+.desk{display:grid;grid-template-columns:clamp(230px,21vw,300px) minmax(0,1fr) clamp(170px,15vw,230px);height:calc(100vh - 46px - 150px);min-height:470px;padding:0 max(2.4vw,14px) 0 0}
+.wheelbox{position:relative;overflow:hidden}
+#fuzz{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.wheel{position:absolute;inset:0;perspective:900px;touch-action:none;cursor:grab;outline-offset:-6px}
+.card{position:absolute;left:0;top:0;width:min(146px,56%);aspect-ratio:1.45;border:1px solid var(--line);background:var(--panel);padding:6px;display:flex;flex-direction:column;text-align:left;transform-origin:0 50%;transition:border-color .25s}
+.card .art{flex:1;border:1px solid var(--faint);overflow:hidden;position:relative}
+.card .art svg{position:absolute;inset:0;width:100%;height:100%}
+.card .lbl{font-size:10.5px;color:var(--dim);margin-top:4px}
+.card.on{border-color:var(--ink)}.card.on .lbl{color:var(--ink)}
+.card.on::after{content:"";position:absolute;right:-13px;top:50%;margin-top:-5px;border:5px solid transparent;border-left-color:var(--ink)}
+</style>
+<main class="desk">
+  <aside class="wheelbox" aria-label="Sections">
+    <canvas id="fuzz"></canvas>
+    <div class="wheel" id="wheel" tabindex="0" aria-label="Section wheel. Arrow keys move, Enter opens."></div>
+  </aside>
+
+<style>
+.center{padding:0 0 0 18px;display:flex;flex-direction:column;overflow:hidden}
+.frame{flex:1;display:flex;flex-direction:column;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 85%,var(--panel));overflow:hidden}
+.fhead{display:flex;justify-content:space-between;padding:5px 12px;border-bottom:1px solid var(--faint);color:var(--dim);font-size:11px}
+.fhead b{color:var(--ink);font-weight:400}
+.viz{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 196px;gap:12px;height:47%;min-height:210px;padding:10px 12px;border-bottom:1px dashed var(--faint)}
+.viz[hidden]{display:none}
+.vleft{position:relative;border:1px solid var(--faint)}
+.vleft .cap{position:absolute;left:8px;top:5px;font-size:10.5px;color:var(--dim);z-index:1}
+.vleft .cap b{color:var(--ink);font-weight:400}
+#cloud{position:absolute;inset:0;width:100%;height:100%}
+.vright{display:flex;flex-direction:column;gap:8px;font-size:10.5px;color:var(--dim)}
+.aa{border:1px solid var(--faint);padding:5px 6px}
+.aa .h{display:flex;justify-content:space-between}
+#aa{width:100%;height:46px;display:block;margin-top:3px}
+.twin div{display:flex;justify-content:space-between}.twin b{color:var(--ink);font-weight:400}
+.tag{border:1px solid var(--line);padding:5px 7px;color:var(--ink);margin-top:auto}
+.tag .row{display:flex;justify-content:space-between}.tag .row span{color:var(--dim)}
+.tag .bar{height:7px;border:1px solid var(--line);margin-top:6px;position:relative}.tag .bar i{position:absolute;inset:1px auto 1px 1px;background:var(--ink);width:0;transition:width 1.5s}
+.term{flex:1;overflow-y:auto;padding:10px 12px 6px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.term .p{color:var(--dim);margin-top:10px}.term .p:first-child{margin-top:0}
+.term .c::before{content:"› ";color:var(--dim)}
+.term .o{white-space:pre-wrap;max-width:86ch;color:color-mix(in srgb,var(--ink) 86%,var(--dim))}
+.term .o b{color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:4px 16px}
+.chips a,.chips button{color:var(--acc);text-decoration:underline;text-underline-offset:3px}
+.inrow{display:flex;gap:8px;align-items:center;border-top:1px solid var(--faint);padding:6px 12px}
+.inrow span{color:var(--dim);white-space:nowrap}
+#cmd{flex:1;background:none;border:0;color:var(--ink);font:inherit;font-size:16px;outline:none;caret-color:var(--ink);padding:4px 0}
+</style>
+  <section class="center">
+    <div class="frame" id="frame">
+      <div class="fhead"><span>fish — ~ — <b id="fsec">whoami</b> <span id="fmeta"></span></span><span class="handle">yourhandle</span></div>
+      <div class="viz" id="viz">
+        <div class="vleft"><div class="cap"><b class="initials">YN</b> &nbsp;<span id="ptsN">0</span> points · 1 per automated test · 5 featured repos</div><canvas id="cloud"></canvas></div>
+        <div class="vright">
+          <div class="aa"><div class="h"><span>section A–A</span><span>commits / month</span></div><svg id="aa" preserveAspectRatio="none"></svg></div>
+          <div class="twin" id="twin"></div>
+          <div class="tag"><div class="row"><b class="handle" style="font-weight:400">yourhandle</b><span>scale 1:1</span></div><div class="bar"><i id="growBar"></i></div></div>
+        </div>
+      </div>
+      <div class="term" id="term" aria-live="polite"></div>
+      <form class="inrow" id="form" autocomplete="off"><span class="ps">you@dev ~ ›</span><input id="cmd" aria-label="Type a command" placeholder="press : or type help"></form>
+    </div>
+  </section>
+
+<style>
+.side{position:relative;padding:4px 0 0 18px;color:var(--dim);font-size:10.5px;display:flex;flex-direction:column;gap:8px}
+#eye{width:100%;aspect-ratio:1;display:block}
+.side pre{margin:0;font:inherit}
+.side .box{border:1px dashed var(--line);padding:7px}
+.side .box b{color:var(--ink);font-weight:400;display:block}
+</style>
+  <aside class="side" aria-label="Instruments">
+    <span>:!./face --track</span>
+    <canvas id="eye"></canvas>
+    <pre id="eyeRead"></pre>
+    <div class="box"><b>now</b>looking for AI / data science internships</div>
+    <div class="box"><b>open to</b>internships · full-time · collabs</div>
+  </aside>
+</main>
+
+<style>
+.bottom{height:150px;display:grid;grid-template-columns:clamp(230px,21vw,300px) minmax(0,1fr);padding:0 max(2.4vw,14px);border-top:1px solid var(--faint)}
+.who{padding-top:10px;font-size:10.5px;color:var(--dim)}
+.who b{display:block;color:var(--ink);font-weight:600;font-size:12px;margin-top:6px}
+#vimcmd{color:var(--ink);min-height:1.6em}
+.bmain{display:flex;flex-direction:column;padding-left:18px}
+.stats{display:flex;gap:clamp(14px,2.6vw,38px);padding-top:10px;align-items:flex-end}
+.st{font-size:9.5px;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.st b{display:block;font-size:13px;color:var(--ink);font-weight:400;letter-spacing:0;text-transform:none;min-width:6ch}
+.hint{margin-left:auto;font-size:10.5px;color:var(--dim);white-space:nowrap}
+#kb{flex:1;width:100%;display:block}
+@media(max-width:1000px){.desk{grid-template-columns:210px minmax(0,1fr)}.side{display:none}.viz{grid-template-columns:minmax(0,1fr)}.vright{display:none}}
+@media(max-width:640px){
+ body{overflow:auto}.desk{display:flex;flex-direction:column;height:auto;padding:0}
+ .wheelbox{height:128px;border-bottom:1px solid var(--faint)}#fuzz{display:none}
+ .wheel{perspective:none;overflow-x:auto;display:flex;gap:10px;padding:12px 14px;scroll-snap-type:x mandatory;cursor:auto}
+ .card{position:relative;flex:none;width:136px;transform:none!important;opacity:1!important;scroll-snap-align:center}
+ .center{padding:10px 14px}.frame{min-height:72vh}.viz{height:220px}
+ .bottom{height:auto;display:block;padding:10px 14px 18px}.bmain{padding:0}.stats{flex-wrap:wrap;row-gap:8px}.hint,#kb{display:none}
+}
+</style>
+<footer class="bottom">
+  <div class="who"><span id="today"></span> &nbsp;scroll · drag the wheel<b class="fullName">YOUR NAME</b><div id="vimcmd">:e ~/projects</div></div>
+  <div class="bmain">
+    <div class="stats" id="stats"></div>
+    <canvas id="kb" aria-hidden="true"></canvas>
+  </div>
+</footer>
+<canvas id="overlay" style="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40"></canvas>
+<script src="demos.js"></script>
+
+<script>
+{
+/* ================= EDIT YOUR DETAILS HERE ================= */
+const ME={
+  name:"Yash Kadam", initials:"YK", handle:"yashkadam0629", domain:"github.com/yashkadam0629",
+  role:"AI & Data Science engineer · final-year B.E., VCET", location:"Mumbai, India", age:"",
+  bio:"I build AI agents that show their work: every number cites the data it came from, risky actions wait for a human, and each project ships with a benchmark against ground truth.",
+  github:"https://github.com/yashkadam0629", linkedin:"https://www.linkedin.com/in/yash-kadam-95563b314", email:"ykadam0366@gmail.com",
+  gh:{repos:28,featured:5,contribs:631,since:"2026-10-06"},
+  languages:[["Python",24],["JavaScript",6],["TypeScript",1],["SQL",6]],
+  experience:[]
+};
+/* ========================================================== */
+
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+$$(".initials").forEach(e=>e.textContent=ME.initials);$$(".domain").forEach(e=>e.textContent=ME.domain);
+$$(".handle").forEach(e=>e.textContent=ME.handle);$$(".fullName").forEach(e=>e.textContent=ME.name.toUpperCase());
+$$(".ghLink").forEach(e=>e.href=ME.github);$$(".liLink").forEach(e=>e.href=ME.linkedin);$$(".ps").forEach(e=>e.textContent=ME.handle+"@dev ~ ›");
+const d0=new Date(),TODAY=`${d0.getFullYear()}-${String(d0.getMonth()+1).padStart(2,"0")}-${String(d0.getDate()).padStart(2,"0")}`;$("#today").textContent=TODAY;
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let rng=7;const rand=()=>(rng=(rng*16807)%2147483647)/2147483647;
+const sleep=ms=>new Promise(r=>setTimeout(r,reduce?0:ms));
+
+/* ---------- themes ---------- */
+const THEMES={
+  mono:{bg:"#030303",ink:"#e9e7e2",dim:"#7b7a76",faint:"#1f1f1e",line:"#3b3b39",acc:"#f0a48c",ok:"#9fe3c0",panel:"#080808"},
+  circuit:{bg:"#020806",ink:"#cff7e0",dim:"#5f8a72",faint:"#10241a",line:"#24503a",acc:"#39ff9a",ok:"#39ff9a",panel:"#04100a"},
+  lightning:{bg:"#0a0802",ink:"#f6eed3",dim:"#8f8460",faint:"#272110",line:"#4b411c",acc:"#ffd23f",ok:"#ffd23f",panel:"#110e04"},
+  ember:{bg:"#0b0303",ink:"#f5e3de",dim:"#8f6c64",faint:"#2a1311",line:"#4d2521",acc:"#ff5a3c",ok:"#ffb199",panel:"#130605"},
+  ice:{bg:"#02060c",ink:"#dde9ff",dim:"#6c809d",faint:"#111b29",line:"#22354f",acc:"#7cc4ff",ok:"#a9f0ff",panel:"#050c16"},
+  paper:{bg:"#f1eee7",ink:"#151515",dim:"#6d6a63",faint:"#dcd8ce",line:"#b9b4a8",acc:"#c2410c",ok:"#15803d",panel:"#e9e5dc"}
+};
+let theme="mono",C=THEMES.mono;
+const vimcmd=t=>{$("#vimcmd").textContent=t};
+function setTheme(t){if(!THEMES[t])return;theme=t;C=THEMES[t];const r=document.documentElement.style;for(const k in C)r.setProperty("--"+k,C[k]);document.documentElement.style.colorScheme=t==="paper"?"light":"dark";vimcmd(":colorscheme "+t);try{localStorage.setItem("pf-theme",t)}catch(e){}}
+try{const s=localStorage.getItem("pf-theme");if(s&&THEMES[s]){theme=s;C=THEMES[s];const r=document.documentElement.style;for(const k in C)r.setProperty("--"+k,C[k])}}catch(e){}
+const rgba=(hex,a)=>{const n=parseInt(hex.slice(1),16);return`rgba(${n>>16},${n>>8&255},${n&255},${a})`};
+
+/* ---------- mockups ---------- */
+const spark=(pts,w=150,h=30)=>{const m=Math.max(...pts);return`<svg viewBox="0 0 ${w} ${h}" width="100%" height="${h}" preserveAspectRatio="none"><polyline fill="none" stroke="var(--ink)" stroke-width="1" vector-effect="non-scaling-stroke" points="${pts.map((v,i)=>`${(i/(pts.length-1)*w).toFixed(1)},${(h-2-v/m*(h-4)).toFixed(1)}`).join(" ")}"/></svg>`};
+const MK="border:1px solid var(--line);background:var(--panel);padding:12px;margin:8px 0 2px;max-width:660px;white-space:normal";
+const btn=(t,on)=>`<span data-track style="border:1px solid ${on?"var(--ink)":"var(--line)"};padding:3px 10px;color:${on?"var(--ink)":"var(--dim)"}">${t}</span>`;
+const aiops=()=>{const ag=["monitor","anomaly","logs","rag","predict","root-cause","remediate","report"],st=[2,2,2,2,2,2,1,0];
+ return`<div style="${MK}" data-track><div style="display:flex;justify-content:space-between;font-size:11px" class="k"><span>sentinel / incident INC-0142 · payment-api</span><span class="n">● awaiting approval</span></div>
+ <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin:10px 0">
+ <div><div class="k" style="font-size:11px">p95 latency ms</div>${spark([80,82,79,85,90,88,140,320,610,640,630])}<div>640 <span class="n">▲ 7.6×</span></div></div>
+ <div><div class="k" style="font-size:11px">db pool in use</div>${spark([30,32,31,35,40,60,88,100,100,100,100])}<div>100% <span class="n">saturated</span></div></div>
+ <div><div class="k" style="font-size:11px">5xx rate</div>${spark([1,1,2,1,1,3,8,19,24,22,25])}<div>2.5%</div></div></div>
+ <div style="display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:11px">${ag.map((a,i)=>`<span style="border:1px solid ${st[i]===1?"var(--acc)":st[i]?"var(--ink)":"var(--line)"};padding:2px 6px;color:${st[i]?"var(--ink)":"var(--dim)"}">${a}</span>${i<7?'<span style="color:var(--line)">→</span>':""}`).join("")}</div>
+ <div style="margin-top:10px;border-top:1px dashed var(--line);padding-top:8px">root cause <b>connection-pool exhaustion</b> · confidence 0.86 · cites <span class="g">[m:p95-7] [l:cl-3] [d:runbook-12]</span></div>
+ <div style="display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap"><span class="k">action</span> reset_pool(service=payment-api) · tier 2 <span style="margin-left:auto"></span>${btn("approve",1)}${btn("reject")}</div></div><span class="k" style="font-size:10.5px">ui mockup · sample incident</span>`};
+const drafter=()=>`<div style="${MK};display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px" data-track>
+ <div><div class="k" style="font-size:11px">ticket #T-8812 · chat</div><div style="margin-top:6px">"I was charged twice for my last order, can I get one back?"</div>
+ <div class="k" style="font-size:11px;margin-top:10px">retrieved context</div><div style="font-size:11px">order #A-2291 · paid · 2 charges<br>help/refunds · 5–7 business days<br>classified · <span class="n">billing / duplicate charge</span></div></div>
+ <div><div class="k" style="font-size:11px">draft.json</div><div style="font-size:11px;margin-top:6px;line-height:1.55">{ <span class="n">"answer"</span>: "We found a duplicate charge…",<br>&nbsp;<span class="n">"next_steps"</span>: ["refund duplicate"],<br>&nbsp;<span class="n">"refund_timeline"</span>: "5–7 business days",<br>&nbsp;<span class="n">"missing_info"</span>: [],<br>&nbsp;<span class="n">"escalate"</span>: false }</div>
+ <div class="g" style="font-size:11px;margin-top:8px">✓ schema &nbsp;✓ refund timeline &nbsp;✓ no invented ids</div>
+ <div style="display:flex;gap:8px;margin-top:8px">${btn("send to customer",1)}${btn("edit")}${btn("escalate")}</div></div></div><span class="k" style="font-size:10.5px">ui mockup · sample ticket</span>`;
+const themeGrid=()=>`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;max-width:660px;margin-top:8px" id="tgrid">${Object.entries(THEMES).map(([k,t])=>`<button data-theme-pick="${k}" data-track style="border:1px solid ${k===theme?"var(--ink)":"var(--line)"};background:${t.bg};padding:10px;text-align:left;height:96px;display:flex;flex-direction:column;gap:5px">${[70,48,84,36].map((w,i)=>`<span style="height:5px;width:${w}%;background:${i===1?t.acc:i===3?t.dim:t.ink};opacity:${i===2?.6:1}"></span>`).join("")}<span style="margin-top:auto;font-size:10.5px;color:${t.ink};display:flex;justify-content:space-between;width:100%"><span>${k}</span><span style="color:${t.acc}">${k===theme?"✓":""}</span></span></button>`).join("")}</div>`;
+const TOOLS=[["ai",[["LangGraph",2],["LangChain",3],["scikit-learn",6],["PyTorch",3],["MCP",1]]],["backend",[["FastAPI",8],["Pydantic",6],["SQLite",8],["PostgreSQL",2],["Node.js",1]]],["ops",[["Docker",3],["GitHub Actions",3],["pytest",14],["Git",28],["Linux",6]]]];
+const ICON=["◆","▲","●","■","◇","△","○","□","◈","▣"];
+const langBars=()=>{const m=Math.max(...ME.languages.map(l=>l[1]));return`<div style="display:grid;grid-template-columns:auto minmax(0,260px) auto;gap:2px 12px;align-items:center;max-width:520px">${ME.languages.map(([l,n],i)=>`<span><span style="color:var(--ink)">${ICON[i%10]}</span> ${esc(l)}</span><span style="height:9px;background:var(--faint);position:relative"><i style="position:absolute;inset:0 auto 0 0;width:${n/m*100}%;background:var(--acc)"></i></span><span class="k">${n} repo${n>1?"s":""}</span>`).join("")}</div>`};
+const toolCols=()=>`<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:4px 22px;max-width:660px">${TOOLS.map(([k,v])=>`<div><span class="k">${k}</span>${v.map(([t,n],i)=>`<div style="display:flex;justify-content:space-between"><span><span style="color:var(--ink)">${ICON[(i+k.length)%10]}</span> ${esc(t)}</span><span class="k">${n}</span></div>`).join("")}</div>`).join("")}</div><div class="o"><span class="k">numbers:</span> approximate count of my repos using each tool</div>`;
+const calShell=()=>{const m=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return`<div style="max-width:680px;margin-top:6px" id="cal"><div style="display:grid;grid-template-columns:28px repeat(12,1fr);font-size:10px" class="k"><span></span>${m.map(x=>`<span>${x}</span>`).join("")}</div><div style="display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px;margin-top:3px"><div class="k" style="font-size:9px;display:grid;grid-template-rows:repeat(7,1fr)">${["Mon","","Wed","","Fri","","Sun"].map(d=>`<span>${d}</span>`).join("")}</div><div id="calg" style="display:grid;grid-auto-flow:column;grid-template-rows:repeat(7,1fr);grid-template-columns:repeat(53,1fr);gap:2px"></div></div><div class="k" style="font-size:10px;margin-top:4px;display:flex;justify-content:space-between"><span id="calLbl">renderMonth("2026-01")</span><span>less <span style="color:var(--faint)">■</span><span style="color:var(--line)">■</span><span style="color:var(--dim)">■</span><span style="color:var(--ink)">■</span> more</span></div><div class="k" style="font-size:10px">sample activity until GitHub is linked</div></div>`};
+async function calRender(id){const g=$("#calg");if(!g)return;rng=11;for(let w=0;w<53;w++){if(id!==runId)return;let h="";for(let d=0;d<7;d++){const v=rand(),l=v<.45?0:v<.7?1:v<.88?2:v<.96?3:4;h+=`<span style="aspect-ratio:1;display:block;background:${l?`color-mix(in srgb,var(--ink) ${l*22}%,transparent)`:"var(--faint)"}"></span>`}g.insertAdjacentHTML("beforeend",h);if(w%4===0){$("#calLbl").textContent=`renderMonth("2026-${String(Math.min(12,Math.floor(w/4.4)+1)).padStart(2,"0")}")`;await sleep(40)}}$("#calLbl").textContent="rendered 2026 · 12 months"}
+
+/* ---------- sections ---------- */
+const SECTIONS=[
+ {id:"whoami",lbl:"whoami",meta:()=>`· ${ME.handle}`,viz:true,stats:[["repos",ME.gh.repos],["featured",ME.gh.featured,"g"],["tests",ME.gh.contribs]],
+  run:[["whoami",()=>`<div class="o">${esc(ME.role)} · ${esc(ME.location)}${ME.age?" · "+esc(ME.age):""}\n${esc(ME.bio)}</div>`],
+       ["fetch "+ME.handle,()=>`<div class="o"><span class="k">repos    </span> <span class="n">${ME.gh.repos}</span>   on GitHub since ${ME.gh.since}\n<span class="k">featured </span> <span class="n">${ME.gh.featured}</span>   each with a screen recording of it running\n<span class="k">tests    </span> <span class="n">${ME.gh.contribs}</span>   automated tests across the featured repos\n<span class="k">study    </span> B.E. AI &amp; Data Science · Diploma in Computer Engineering</div>`],
+       ["ls links/",()=>`<div class="chips"><a data-track href="${esc(ME.github)}">github</a><a data-track href="${esc(ME.linkedin)}">linkedin</a><button data-track data-go="contact">email</button><button data-track data-go="devforge">projects</button><button data-track data-go="themes">themes</button></div>`]]},
+ {id:"sentinel",lbl:"projects/sentinel",meta:()=>"— 8 agents · phase 1",stats:[["agents",8],["phase","1 / 10"],["status","building"]],
+  run:[["cat projects/sentinel/README",()=>`<div class="o"><b>AIOps Sentinel</b>  <span class="k">in progress · phase 1 architecture signed off</span>
+Eight agents run as nodes in one LangGraph workflow inside a FastAPI service. They detect an incident, find its root cause and propose a fix, and a human approves it.
+<span class="k">·</span> deterministic first: thresholds, log clustering and root-cause scoring in Python; the LLM explains and breaks ties
+<span class="k">·</span> every conclusion cites evidence ids: metrics, log lines, retrieved docs
+<span class="k">·</span> chaos mode breaks a real Dockerised shop; a hidden ground-truth table scores agent accuracy
+<span class="k">·</span> fixes come from an allowlist of actions in 3 risk tiers; the LLM picks an id and never writes a command
+<span class="k">·</span> approvals pause on interrupt() with Postgres checkpoints, so they survive a restart
+<span class="k">·</span> runs end to end on a mock LLM with no API key</div>`],
+       ["sentinel --demo",aiops],
+       ["cat stack.txt",()=>`<div class="o">FastAPI · LangGraph · PostgreSQL 16 · ChromaDB · Prometheus · Grafana · Docker · scikit-learn · statsmodels</div>`]]},
+ {id:"drafter",lbl:"projects/drafter",meta:()=>"— spec · 7-field schema",stats:[["schema","7 fields"],["checks","code-first"],["status","spec"]],
+  run:[["cat projects/drafter/README",()=>`<div class="o"><b>AI support drafter</b>  <span class="k">spec · design stage</span>
+The model drafts structured support replies, and a human agent reviews each one before it reaches the customer.
+<span class="k">·</span> a fixed workflow per ticket type instead of an autonomous agent
+<span class="k">·</span> JSON schema output; code validates it, retries once with the error, then escalates
+<span class="k">·</span> code checks for critical data before the model runs; the model only flags what code can't see
+<span class="k">·</span> ticket numbers inserted by code, never by the model; every call logged with full context</div>`],
+       ["drafter --demo T-8812",drafter]]},
+ {id:"stack",lbl:"stack/",meta:()=>`— ${ME.languages.length} languages · ${TOOLS.reduce((a,b)=>a+b[1].length,0)} tools`,stats:[["langs",ME.languages.length],["tools",TOOLS.reduce((a,b)=>a+b[1].length,0)],["ai",5]],
+  run:[["stack --languages",langBars],["stack --tools",toolCols],
+       ["stack --site",()=>`<div class="o"><span style="color:var(--ink)">▲</span> ${esc(ME.domain)}   <span class="k">hosting · GitHub Pages</span>\n<span style="color:var(--ink)">◆</span> canvas + vanilla js   <span class="k">no framework</span></div>`],
+       ["node calendar.mjs 2026",calShell,calRender]]},
+ {id:"themes",lbl:"themes/",meta:()=>`— ${Object.keys(THEMES).length} themes · ${Object.keys(THEMES).length} built-in`,stats:[["themes",Object.keys(THEMES).length],["built-in",Object.keys(THEMES).length],["active",()=>theme]],
+  run:[["fetch themes/",()=>`<div class="o"><span class="k">palettes</span> ${Object.keys(THEMES).length}   click one to recolor the editor</div>`],
+       ["git log --graph themes/",themeGrid]]},
+ {id:"experience",lbl:"experience/",meta:()=>`— ${ME.experience.length} roles`,stats:[["roles",ME.experience.length],["since",ME.experience.at(-1)?.[0]||"—"],["open","yes"]],
+  run:[["git log --format='%ad %s' experience/",()=>`<div class="o">${ME.experience.map(([y,r,w])=>`<span class="n">${esc(y)}</span>  <b>${esc(r)}</b>\n      ${esc(w)}`).join("\n")}</div>`]]},
+ {id:"contact",lbl:"contact/",meta:()=>"— 3 channels",stats:[["reply","< 24h"],["tz","IST"],["status","open"]],
+  run:[["cat contact",()=>`<div class="o">email     ${esc(ME.email)}  <button class="n" data-track data-copy="${esc(ME.email)}" style="text-decoration:underline">copy</button>\ngithub    <a data-track href="${esc(ME.github)}">${esc(ME.github.replace(/^https?:\/\//,""))}</a>\nlinkedin  <a data-track href="${esc(ME.linkedin)}">${esc(ME.linkedin.replace(/^https?:\/\//,""))}</a>\n\nopen to internships, full-time roles and collaborations.</div>`]]}
+];
+window.__pfInit&&window.__pfInit({SECTIONS,$,esc,sleep,get ghost(){return ghost},get term(){return term}});
+const ALIAS={};SECTIONS.forEach(s=>{s.run.forEach(([c])=>ALIAS[c.toLowerCase()]=s.id);ALIAS[s.id]=s.id;ALIAS[s.lbl]=s.id;ALIAS["cd "+s.lbl]=s.id;ALIAS["open "+s.id]=s.id});
+Object.assign(ALIAS,{"ls":"_ls","help":"_help","clear":"_clear","projects":"devforge","ls projects/":"devforge","links":"whoami","email":"contact"});
+
+/* ---------- state + terminal ---------- */
+const state={worm:"asleep",eye:"idle",ghost:"idle"};
+const term=$("#term");let runId=0,ghostT,caretEl=null;
+const ghost=s=>{state.ghost=s;clearTimeout(ghostT);ghostT=setTimeout(()=>state.ghost="idle",1500)};
+async function typeCmd(cmd,html,after,id){
+  term.insertAdjacentHTML("beforeend",`<div class="p">${esc(ME.handle)}@dev ~</div><div class="c"></div>`);
+  const line=term.lastElementChild;caretEl=line;
+  for(let i=1;i<=cmd.length;i++){if(id!==runId)return false;line.textContent=cmd.slice(0,i);ghost("typing");pressKey(cmd[i-1]);term.scrollTop=term.scrollHeight;await sleep(16+Math.random()*34)}
+  await sleep(140);if(id!==runId)return false;caretEl=null;
+  term.insertAdjacentHTML("beforeend",html);term.scrollTop=term.scrollHeight;if(after)await after(id);return true}
+async function openSection(i){
+  const s=SECTIONS[i];const id=++runId;term.innerHTML="";$("#fsec").textContent=s.lbl;$("#fmeta").textContent=s.meta();$("#viz").hidden=!s.viz;renderStats();
+  vimcmd(i===0?":e ~/whoami":`:e ~/${s.lbl}`);if(s.viz)startCloud();
+  for(const[c,f,after]of s.run){if(!(await typeCmd(c,f(),after,id)))return;await sleep(170)}
+  term.insertAdjacentHTML("beforeend",`<div class="p">${esc(ME.handle)}@dev ~</div>`)}
+function runTyped(raw){
+  const c=raw.trim().toLowerCase().replace(/\s+/g," ");if(!c)return;ghost("typing");
+  const echo=h=>{term.insertAdjacentHTML("beforeend",`<div class="p">${esc(ME.handle)}@dev ~</div><div class="c">${esc(raw)}</div>${h}`);term.scrollTop=term.scrollHeight};
+  if(/^:?colorscheme /.test(c)){const t=c.split(" ")[1];if(THEMES[t]){setTheme(t);renderStats();echo(`<div class="o">colorscheme → ${t}</div>`)}else echo(`<div class="o">E185: Cannot find color scheme '${esc(t)}'</div>`);return}
+  if(c.startsWith("sudo")){echo(`<div class="o">${esc(ME.handle)} is not in the sudoers file. This incident will be reported.</div>`);return}
+  const a=ALIAS[c];
+  if(a==="_clear"){term.innerHTML="";return}
+  if(a==="_help"){echo(`<div class="o"><span class="k">navigate</span>  ↑ ↓ or scroll the wheel · ↵ open · : focus this prompt
+<span class="k">commands</span>  whoami · ls · open devforge · open aiops · open datasentinel · open aegis · open lifeos · stack · themes · contact · clear
+<span class="k">extras  </span>  colorscheme circuit | lightning | ember | ice | paper | mono</div>`);return}
+  if(a==="_ls"){echo(`<div class="chips">${SECTIONS.map(s=>`<button data-track data-go="${s.id}">${s.lbl}</button>`).join("")}</div>`);return}
+  if(a){go(SECTIONS.findIndex(s=>s.id===a));return}
+  echo(`<div class="o">fish: Unknown command: ${esc(c.split(" ")[0])} · try <button class="n" data-run="help" style="text-decoration:underline">help</button></div>`)}
+$("#form").addEventListener("submit",e=>{e.preventDefault();runTyped($("#cmd").value);$("#cmd").value=""});
+$("#cmd").addEventListener("input",()=>ghost("typing"));
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-go]");if(g){e.preventDefault();go(SECTIONS.findIndex(s=>s.id===g.dataset.go))}
+  const r=e.target.closest("[data-run]");if(r){e.preventDefault();runTyped(r.dataset.run)}
+  const t=e.target.closest("[data-theme-pick]");if(t){setTheme(t.dataset.themePick);const tg=$("#tgrid");if(tg)tg.outerHTML=themeGrid();renderStats()}
+  const cp=e.target.closest("[data-copy]");if(cp){navigator.clipboard?.writeText(cp.dataset.copy).then(()=>cp.textContent="copied",()=>cp.textContent="select it to copy")}});
+
+/* ---------- status bar ---------- */
+function renderStats(){const s=SECTIONS[active]||SECTIONS[0];$("#stats").innerHTML=s.stats.map(([k,v,c])=>`<div class="st">${k}<b class="${c||""}">${esc(typeof v==="function"?v():v)}</b></div>`).join("")+["worm","eye","ghost"].map(k=>`<div class="st">${k}<b id="s_${k}">${state[k]}</b></div>`).join("")+`<div class="hint">↑↓ section · ← back · ↵ enter · : cmd</div>`}
+function tickStats(){for(const k of["worm","eye","ghost"]){const el=document.getElementById("s_"+k);if(el&&el.textContent!==state[k])el.textContent=state[k]}}
+
+/* ---------- wheel on the eclipse ring ---------- */
+const ART={
+ whoami:()=>`<svg viewBox="0 0 140 70"><text x="70" y="50" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="40" fill="var(--ink)" letter-spacing="-3">${esc(ME.initials)}</text></svg>`,
+ sentinel:()=>`<svg viewBox="0 0 140 70"><rect x="6" y="6" width="128" height="10" fill="none" stroke="var(--line)"/><circle cx="126" cy="11" r="2" fill="var(--acc)"/><polyline fill="none" stroke="var(--ink)" points="6,58 26,56 40,57 54,54 64,52 74,30 84,24 96,26 108,46 134,48"/><line x1="6" y1="38" x2="134" y2="38" stroke="var(--acc)" stroke-dasharray="2 3"/>${[0,1,2,3,4,5,6,7].map(i=>`<rect x="${8+i*16}" y="62" width="12" height="4" fill="${i<6?"var(--ink)":i===6?"var(--acc)":"var(--line)"}"/>`).join("")}</svg>`,
+ drafter:()=>`<svg viewBox="0 0 140 70"><rect x="8" y="10" width="54" height="50" fill="none" stroke="var(--line)"/>${[18,26,34].map(y=>`<line x1="14" y1="${y}" x2="${y===34?40:56}" y2="${y}" stroke="var(--dim)"/>`).join("")}<path d="M64 35h10" stroke="var(--ink)"/><rect x="78" y="10" width="54" height="50" fill="none" stroke="var(--ink)"/>${[18,26,34,42].map((y,i)=>`<line x1="84" y1="${y}" x2="${[118,104,126,96][i]}" y2="${y}" stroke="${i===1?"var(--acc)":"var(--ink)"}"/>`).join("")}<text x="84" y="55" font-size="7" fill="var(--ok)" font-family="monospace">✓ valid</text></svg>`,
+ stack:()=>`<svg viewBox="0 0 140 70">${Array.from({length:18},(_,i)=>{const x=10+(i%6)*21,y=8+Math.floor(i/6)*20;return i%4===0?`<circle cx="${x+7}" cy="${y+7}" r="6" fill="none" stroke="var(--ink)"/>`:i%3===0?`<rect x="${x+1}" y="${y+1}" width="12" height="12" fill="var(--ink)"/>`:`<path d="M${x} ${y+13}L${x+7} ${y}L${x+14} ${y+13}Z" fill="none" stroke="var(--ink)"/>`}).join("")}</svg>`,
+ themes:()=>`<svg viewBox="0 0 140 70"><line x1="6" y1="22" x2="134" y2="22" stroke="var(--ink)" stroke-dasharray="6 4"/>${Object.values(THEMES).map((t,i)=>`<rect x="${6+i*21.5}" y="34" width="19" height="14" fill="${t.acc}"/><rect x="${6+i*21.5}" y="50" width="19" height="10" fill="${t.ink}" opacity=".85"/>`).join("")}<rect x="118" y="6" width="16" height="56" fill="var(--ink)"/></svg>`,
+ experience:()=>`<svg viewBox="0 0 140 70"><line x1="20" y1="8" x2="20" y2="62" stroke="var(--line)"/>${[14,30,46].map((y,i)=>`<circle cx="20" cy="${y}" r="3" fill="${i?"var(--ink)":"var(--acc)"}"/><line x1="30" y1="${y}" x2="${[120,100,110][i]}" y2="${y}" stroke="var(--ink)"/><line x1="30" y1="${y+6}" x2="${[90,80,70][i]}" y2="${y+6}" stroke="var(--dim)"/>`).join("")}</svg>`,
+ contact:()=>`<svg viewBox="0 0 140 70"><circle cx="70" cy="35" r="24" fill="none" stroke="var(--ink)"/><ellipse cx="70" cy="35" rx="10" ry="24" fill="none" stroke="var(--ink)"/><line x1="46" y1="35" x2="94" y2="35" stroke="var(--ink)"/><path d="M50 22h40M50 48h40" stroke="var(--dim)"/></svg>`};
+window.__pfArt&&window.__pfArt(ART);
+const wheel=$("#wheel");
+wheel.innerHTML=SECTIONS.map((s,i)=>`<button class="card" data-i="${i}" data-track aria-label="${s.lbl}"><span class="art">${ART[s.id]()}</span><span class="lbl">${s.lbl}</span></button>`).join("");
+const cards=[...wheel.children];let pos=0,target=0,active=0;
+const mobile=()=>matchMedia("(max-width:640px)").matches;
+const ring=()=>{const W=wheel.clientWidth,H=wheel.clientHeight,R=H*.78;return{cx:W*.2-R,cy:H/2,R,W,H}};
+function go(i){if(i<0||i>=SECTIONS.length)return;target=i;active=i;cards.forEach((c,j)=>c.classList.toggle("on",j===i));if(mobile())cards[i].scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});wormTo("tunneling",1400);openSection(i)}
+function layout(){if(mobile())return;pos+=(target-pos)*.12;const{cx,cy,R}=ring();cards.forEach((c,i)=>{const d=i-pos,a=d*.2;const cw=c.offsetWidth,ch=c.offsetHeight;const rr=R+14;const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr-ch/2;const s=Math.abs(d)<.5?1.1:1-Math.min(.3,Math.abs(d)*.08);
+  c.style.transform=`translate(${x}px,${y}px) rotateZ(${a*57.3}deg) rotateY(${14+Math.abs(d)*6}deg) scale(${s})`;c.style.opacity=Math.max(0,1-Math.abs(d)*.17);c.style.zIndex=100-Math.round(Math.abs(d)*10)})}
+let lock=0;
+wheel.addEventListener("wheel",e=>{if(mobile())return;e.preventDefault();mouseFx.wheel=1;const n=Date.now();if(n-lock<260)return;lock=n;go(active+(e.deltaY>0?1:-1))},{passive:false});
+let drag=null;
+wheel.addEventListener("pointerdown",e=>{if(mobile())return;drag={y:e.clientY,start:target,moved:false};wheel.setPointerCapture(e.pointerId)});
+wheel.addEventListener("pointermove",e=>{if(!drag)return;const dy=drag.y-e.clientY;if(Math.abs(dy)>6)drag.moved=true;if(drag.moved)target=Math.max(0,Math.min(SECTIONS.length-1,drag.start+dy/70))});
+wheel.addEventListener("pointerup",e=>{if(!drag)return;const m=drag.moved;drag=null;if(m)go(Math.round(target));else{const c=document.elementFromPoint(e.clientX,e.clientY)?.closest(".card");if(c)go(+c.dataset.i)}});
+wheel.addEventListener("click",e=>{if(!mobile())return;const c=e.target.closest(".card");if(c)go(+c.dataset.i)});
+let wormT;const wormTo=(s,ms)=>{state.worm=s;clearTimeout(wormT);wormT=setTimeout(()=>state.worm="asleep",ms)};
+setInterval(()=>{if(state.worm==="asleep"&&Math.random()<.3)wormTo(["lurking","hunting","crawling"][Math.floor(Math.random()*3)],2500)},4000);
+
+/* ---------- input fx: keyboard + mouse ---------- */
+const keyHeat={};const mouseFx={l:0,r:0,wheel:0};let typingPulse=0,lastKey="";
+function pressKey(ch){const k=String(ch||"").toLowerCase();if(!k)return;keyHeat[k===" "?"space":k]=1;typingPulse=1;lastKey=k}
+let booted=false;
+document.addEventListener("keydown",e=>{
+  pressKey(e.key.length===1?e.key:e.key.toLowerCase());
+  if(!booted){finishBoot();return}
+  if(document.activeElement===$("#cmd")){if(e.key==="Escape")$("#cmd").blur();return}
+  if(e.key===":"||e.key==="/"){e.preventDefault();$("#cmd").focus();vimcmd(":");return}
+  if(e.key==="ArrowDown"||e.key==="j"){e.preventDefault();go(Math.min(SECTIONS.length-1,active+1))}
+  if(e.key==="ArrowUp"||e.key==="k"){e.preventDefault();go(Math.max(0,active-1))}
+  if(e.key==="ArrowLeft"){e.preventDefault();go(0)}
+  if(e.key==="Enter"&&document.activeElement===wheel)go(active)});
+addEventListener("pointerdown",e=>{if(e.button===2)mouseFx.r=1;else mouseFx.l=1});
+
+/* ---------- canvases ---------- */
+const fit=cv=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);cv.width=Math.max(1,r.width*d);cv.height=Math.max(1,r.height*d);const x=cv.getContext("2d");x.setTransform(d,0,0,d,0,0);return{x,w:r.width,h:r.height}};
+let mx=innerWidth*.6,my=innerHeight*.4,lastMove=0,hoverEl=null;
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;lastMove=Date.now();hoverEl=e.target.closest?.("[data-track],a,button")||null});
+
+// eclipse ring spikes (shared by boot + wheel)
+rng=3;const SP=Array.from({length:2400},()=>({a:rand()*Math.PI*2,l:rand()**2.6,p:rand()*7,j:(rand()-.5)*.08}));
+function ringSpikes(x,cx,cy,R,t,amp,focusY,arcMin,arcMax){x.lineWidth=.6;x.strokeStyle=rgba(C.ink,.75);x.beginPath();
+ for(const s of SP){const a=s.a;if(arcMin!==undefined){let aa=Math.atan2(Math.sin(a),Math.cos(a));if(aa<arcMin||aa>arcMax)continue}
+  const ex=cx+Math.cos(a)*R,ey=cy+Math.sin(a)*R;const f=focusY===undefined?.6:Math.max(0,1-Math.abs(ey-focusY)/140);
+  const L=(4+s.l*amp*(.3+f*1.2))*(1+.14*Math.sin(t/520+s.p));const d=a+s.j;x.moveTo(ex,ey);x.lineTo(ex+Math.cos(d)*L,ey+Math.sin(d)*L)}x.stroke();
+ x.strokeStyle=rgba(C.ink,.9);x.lineWidth=1.2;x.beginPath();x.arc(cx,cy,R,0,Math.PI*2);x.stroke()}
+const fz=$("#fuzz");let F;
+function drawFuzz(t){const{x,w,h}=F;x.clearRect(0,0,w,h);const{cx,cy,R}=ring();const acard=cards[active];let fy=cy;if(acard){const r=acard.getBoundingClientRect(),b=fz.getBoundingClientRect();fy=r.top-b.top+r.height/2}
+ ringSpikes(x,cx,cy,R,t,175,fy,-1.25,1.25);x.fillStyle=C.bg;x.beginPath();x.arc(cx,cy,R-1,0,Math.PI*2);x.fill()}
+
+// initials contour cloud -> roots growing inside the letters
+const cl=$("#cloud");let K,mask=null,slices=[],treeSeg=[],grow=0,cloudT0=0;
+function buildCloud(){
+ const MW=260,MH=130,off=document.createElement("canvas");off.width=MW;off.height=MH;const o=off.getContext("2d");o.fillStyle="#fff";o.font="800 118px JetBrains Mono, monospace";o.textAlign="center";o.textBaseline="middle";o.fillText(ME.initials,MW/2,MH/2+6);
+ const img=o.getImageData(0,0,MW,MH).data;mask={w:MW,h:MH,in:(u,v)=>{const X=Math.round((u+.5)*MW),Y=Math.round((v+.5)*MH);return X>=0&&Y>=0&&X<MW&&Y<MH&&img[(Y*MW+X)*4+3]>110}};
+ slices=[];for(let y=0;y<MH;y+=3){let run=null;for(let x=0;x<=MW;x++){const on=x<MW&&img[(y*MW+x)*4+3]>110;if(on&&!run)run=[x];if(!on&&run){slices.push([run[0]/MW-.5,x/MW-.5,y/MH-.5]);run=null}}}
+ // grow roots: random walk branches constrained inside the letters, from the bottom
+ treeSeg=[];rng=5;const cols=[];for(let u=-.48;u<.48;u+=.004){for(let v=.49;v>-.1;v-=.006)if(mask.in(u,v)){cols.push([u,v]);break}}
+ const bottom=cols.length?Math.max(...cols.map(c=>c[1])):.3;const seeds=cols.filter(c=>c[1]>bottom-.03);
+ const roots=seeds.length?[seeds[Math.floor(seeds.length*.08)],seeds[Math.floor(seeds.length*.6)]]:[];
+ let budget=0;const rec=(x,y,a,len,d)=>{if(d>9||treeSeg.length>budget)return;let cx=x,cy=y;const steps=Math.max(3,Math.round(len/.012));for(let s=0;s<steps;s++){let na=a+(rand()-.5)*.5,tries=0,nx,ny;
+   do{nx=cx+Math.cos(na)*.012;ny=cy+Math.sin(na)*.012;if(mask.in(nx,ny))break;na=a+(rand()-.5)*2.6;tries++}while(tries<8);if(tries>=8)return;treeSeg.push([cx,cy,nx,ny,d]);cx=nx;cy=ny;a=na*.85+(-Math.PI/2)*.15;
+   if(rand()<.09+d*.01)rec(cx,cy,a+(rand()<.5?-1:1)*(.5+rand()*.7),len*.62,d+1)}};
+ roots.forEach(([u,v],i)=>{budget=Math.round(1000*(i+1)/roots.length);rec(u,v-.006,-Math.PI/2,.9,0)});
+ grow=0;cloudT0=performance.now();
+ $("#ptsN").textContent=ME.gh.contribs;
+ const tips=treeSeg.filter(s=>s[4]>=4).length;
+ $("#twin").innerHTML=[["numeric twin",""],["roots",roots.length],["tips",tips],["junctions",treeSeg.filter(s=>s[4]<4).length],["length",Math.round(treeSeg.length*1.2)+" mm"],["grown","0 %"],["reached",`0 / ${ME.gh.contribs}`]].map(([k,v],i)=>`<div><span${i?"":' style="color:var(--ink)"'}>${k}</span><b data-k="${k}">${v}</b></div>`).join("")}
+function drawAA(){const sv=$("#aa"),W=sv.clientWidth||170,H=sv.clientHeight||46;rng=21;const v=Array.from({length:24},(_,i)=>8+rand()*20+(i>8&&i<14?50:0)+(i>17&&i<21?38:0)),m=Math.max(...v);
+ const pts=v.map((y,i)=>`${(i/23*W).toFixed(1)},${(H-2-y/m*(H-6)).toFixed(1)}`);sv.setAttribute("viewBox",`0 0 ${W} ${H}`);
+ sv.innerHTML=`<polygon points="0,${H} ${pts.join(" ")} ${W},${H}" fill="var(--acc)" opacity=".3"/><polyline points="${pts.join(" ")}" fill="none" stroke="var(--ink)" stroke-width="1"/><line x1="0" y1="${H-.5}" x2="${W}" y2="${H-.5}" stroke="var(--dim)"/>`}
+function startCloud(){drawAA();grow=0;cloudT0=performance.now();$("#growBar").style.width="0";requestAnimationFrame(()=>$("#growBar").style.width="calc(100% - 2px)")}
+function drawCloud(t){const{x,w,h}=K;x.clearRect(0,0,w,h);if(!mask)return;const el=(t-cloudT0)/1000;
+ const S=Math.min(w*.84,h*1.55),cx=w*.5,cy=h*.54,rot=(mx/innerWidth-.5)*.35;
+ // axes, dimension line, section marks
+ x.strokeStyle=rgba(C.ink,.35);x.lineWidth=1;x.beginPath();const bx0=w*.06,bx1=w*.94,by=h*.9;x.moveTo(bx0,by);x.lineTo(bx1,by);for(let i=1;i<=8;i++){const xx=bx0+(bx1-bx0)*i/8;x.moveTo(xx,by);x.lineTo(xx,by+4)}x.stroke();
+ x.fillStyle=C.dim;x.font="9px JetBrains Mono, monospace";for(let i=1;i<=8;i++)x.fillText(i,bx0+(bx1-bx0)*i/8-3,by+14);
+ const ay=h*.27;x.setLineDash([3,4]);x.beginPath();x.moveTo(bx0,ay);x.lineTo(bx1,ay);x.stroke();x.setLineDash([]);x.fillText("A",bx0-2,ay-4);x.fillText("A",bx1-6,ay-4);
+ x.beginPath();x.moveTo(cx-S*.32,h*.17);x.lineTo(cx+S*.32,h*.17);x.moveTo(cx-S*.32,h*.15);x.lineTo(cx-S*.32,h*.19);x.moveTo(cx+S*.32,h*.15);x.lineTo(cx+S*.32,h*.19);x.stroke();x.fillText((S/37.8).toFixed(1)+" cm",cx-14,h*.17-4);
+ // contour slices with 3D tilt
+ const layers=4;for(let L=0;L<layers;L++){const dz=L*5;x.strokeStyle=rgba(C.ink,.12+(.5-L*.1));x.lineWidth=.7;x.beginPath();
+  for(const[a,b,v]of slices){const wob=2*Math.sin(t/800+v*9+L);const X0=cx+(a*Math.cos(rot))*S-dz*Math.sin(rot)*2,X1=cx+(b*Math.cos(rot))*S-dz*Math.sin(rot)*2,Y=cy+v*S*.5-dz+wob;x.moveTo(X0,Y);x.lineTo(X1,Y)}x.stroke()}
+ // roots grow after 1.2s
+ if(el>1.2&&treeSeg.length){grow=Math.min(treeSeg.length,grow+(reduce?treeSeg.length:7));x.lineCap="round";
+  for(let i=0;i<grow;i++){const s=treeSeg[i];x.strokeStyle=rgba(C.ink,.95-s[4]*.07);x.lineWidth=Math.max(.5,2.6-s[4]*.35);x.beginPath();x.moveTo(cx+s[0]*Math.cos(rot)*S,cy+s[1]*S*.5);x.lineTo(cx+s[2]*Math.cos(rot)*S,cy+s[3]*S*.5);x.stroke()}
+  const pct=grow/treeSeg.length;const tw=$("#twin");if(tw){const gEl=tw.querySelector('[data-k="grown"]'),rEl=tw.querySelector('[data-k="reached"]');if(gEl)gEl.textContent=(pct*100).toFixed(1)+" %";if(rEl)rEl.textContent=`${Math.round(pct*ME.gh.contribs)} / ${ME.gh.contribs}`}
+  if(grow>=treeSeg.length){const s=treeSeg[Math.floor((t/90)%treeSeg.length)];x.fillStyle=C.acc;x.fillRect(cx+s[2]*Math.cos(rot)*S-2,cy+s[3]*S*.5-2,4,4);if(state.worm==="asleep")state.worm="crawling"}
+  // apex label
+  let top=treeSeg[0];for(const s of treeSeg)if(s[3]<top[3])top=s;if(top&&grow>treeSeg.length*.8){const tx=cx+top[2]*Math.cos(rot)*S,ty=cy+top[3]*S*.5;x.fillStyle=C.dim;x.fillText("apex",tx+6,ty-2)}
+  x.fillStyle=C.ink;x.fillText(`root carries ${ME.gh.contribs}`,cx-S*.18,cy+.36*S*.5+14)}}
+
+// ascii eye
+const ec=$("#eye");let E,px=0,py=0,blink=0;const RAMP=" .·:-=+*#%@";
+function eyeTarget(){if(caretEl){const r=document.createRange();r.selectNodeContents(caretEl);r.collapse(false);const b=r.getBoundingClientRect();if(b.width||b.height||b.left)return[b.left+4,b.top+b.height/2,"caret"]}
+ if(hoverEl&&document.contains(hoverEl)&&Date.now()-lastMove<5000){const b=hoverEl.getBoundingClientRect();return[b.left+b.width/2,b.top+b.height/2,"hover",b]}
+ return[mx,my,"cursor"]}
+function drawEye(t,tg){const{x,w,h}=E;x.clearRect(0,0,w,h);const N=30,cs=w/N,r=N/2-1,b=ec.getBoundingClientRect();
+ const ex=b.left+w/2,ey=b.top+h/2;const tx=Math.max(-1,Math.min(1,(tg[0]-ex)/350)),ty=Math.max(-1,Math.min(1,(tg[1]-ey)/350));px+=(tx-px)*.1;py+=(ty-py)*.1;
+ if(Math.random()<.004)blink=1;blink*=.86;x.font=`${cs*1.05}px JetBrains Mono, monospace`;x.textAlign="center";x.textBaseline="middle";const ppx=px*.42,ppy=py*.42;
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const u=(i-N/2+.5)/r,v=(j-N/2+.5)/r;const d=u*u+v*v;if(d>1)continue;if(Math.abs(v)>1-blink*1.05)continue;
+  const z=Math.sqrt(1-d);const du=u-ppx,dv=v-ppy,pd=Math.hypot(du,dv);let lum;
+  if(pd<.2)continue;else if(pd<.5)lum=.72+.28*Math.sin(Math.atan2(dv,du)*9+t/500);else lum=.1+z*.22+(Math.random()<.015?.3:0);
+  if(Math.hypot(u-ppx+.1,v-ppy+.12)<.06)lum=1;const ch=RAMP[Math.max(0,Math.min(RAMP.length-1,Math.round(lum*(RAMP.length-1))))];if(ch===" ")continue;
+  x.fillStyle=rgba(C.ink,.35+lum*.65);x.fillText(ch,i*cs+cs/2,j*cs+cs/2)}
+ state.eye=tg[2]==="caret"?"focused":Date.now()-lastMove<1500?"tracking":document.activeElement===$("#cmd")?"focused":"idle";
+ $("#eyeRead").textContent=`['pupil:x'] ${px.toFixed(6)}\n['pupil:y'] ${py.toFixed(6)}\n['target']  ${tg[2]}\nblink       ${blink>.1?"yes":"none"}`;return[ex,ey,b]}
+
+// overlay: the guide strings
+const ov=$("#overlay");let O;
+const brackets=(x,l,t,r,b,s=7)=>{x.beginPath();x.moveTo(l,t+s);x.lineTo(l,t);x.lineTo(l+s,t);x.moveTo(r-s,t);x.lineTo(r,t);x.lineTo(r,t+s);x.moveTo(r,b-s);x.lineTo(r,b);x.lineTo(r-s,b);x.moveTo(l+s,b);x.lineTo(l,b);x.lineTo(l,b-s);x.stroke()};
+function dashed(x,a,b,c,d,al){x.strokeStyle=rgba(C.ink,al);x.setLineDash([3,4]);x.beginPath();x.moveTo(a,b);x.lineTo(c,d);x.stroke();x.setLineDash([])}
+function drawOverlay(t,eye,tg){const{x,w,h}=O;x.clearRect(0,0,w,h);x.lineWidth=1;x.font="9px JetBrains Mono, monospace";
+ if(eye){const[ex,ey,eb]=eye;
+  // brackets around eye
+  x.strokeStyle=rgba(C.ink,.6);brackets(x,eb.left-4,eb.top-4,eb.right+4,eb.bottom+4,9);
+  // main string: eye -> current target
+  dashed(x,ex,ey,tg[0],tg[1],.55);
+  if(tg[2]==="hover"&&tg[3]){const b=tg[3];x.strokeStyle=rgba(C.ink,.8);brackets(x,b.left-4,b.top-3,b.right+4,b.bottom+3,6);x.fillStyle=C.dim;x.fillText(`[${Math.round(b.left)},${Math.round(b.top)}] ${Math.round(b.width)}×${Math.round(b.height)}`,b.left,b.top-7)}
+  else if(tg[2]==="caret"){x.strokeStyle=rgba(C.ink,.9);x.strokeRect(tg[0]-1,tg[1]-8,9,16)}
+  // secondary faint string to the cursor + coordinate box
+  if(Date.now()-lastMove<4000){if(tg[2]!=="cursor")dashed(x,ex,ey,mx,my,.18);x.strokeStyle=rgba(C.ink,.55);x.strokeRect(mx-7,my-7,14,14);x.fillStyle=C.dim;x.fillText(`${Math.round(mx)},${Math.round(my)}`,mx+12,my-8)}
+  // leader from eye to readout
+  const rd=$("#eyeRead").getBoundingClientRect();dashed(x,eb.left-4,eb.bottom+4,rd.left-6,rd.top+6,.3)}
+ // active card -> frame string
+ const ac=cards[active];if(ac&&!mobile()){const a=ac.getBoundingClientRect(),f=$("#frame").getBoundingClientRect();dashed(x,a.right+14,a.top+a.height/2,f.left,f.top+12,.35);x.strokeStyle=rgba(C.ink,.5);x.beginPath();x.arc(f.left,f.top+12,2.5,0,7);x.stroke()}
+ // keyboard pressed-key string to the active terminal line
+ if(typingPulse>.5&&caretEl){const kb=$("#kb").getBoundingClientRect();dashed(x,kb.left+kb.width*.5,kb.top+10,tg[0],tg[1]+8,.15*typingPulse)}}
+
+// keyboard + hands + mouse strip
+const kbc=$("#kb");let KB;const ROWS=["esc ` 1 2 3 4 5 6 7 8 9 0 - =","tab q w e r t y u i o p [ ]","caps a s d f g h j k l ; '","shift z x c v b n m , . /","space"];
+const keyPos={};
+function drawKB(t){const{x,w,h}=KB;x.clearRect(0,0,w,h);const kw=Math.min(22,w/26),x0=w*.5-kw*7.5,y0=10;x.font="9px JetBrains Mono, monospace";x.textAlign="center";x.textBaseline="middle";
+ ROWS.forEach((row,ri)=>{const ks=row.split(" ");ks.forEach((k,ki)=>{const kx=x0+ri*kw*.35+ki*kw+(k==="space"?kw*4:0),ky=y0+ri*kw*.62;keyPos[k]=[kx,ky];const heat=keyHeat[k]||0;
+  if(heat>.05){x.fillStyle=rgba(C.ink,.85*heat);x.fillRect(kx-kw*.42,ky-kw*.28,k==="space"?kw*5:kw*.84,kw*.56);keyHeat[k]=heat*.9}
+  x.fillStyle=heat>.4?C.bg:rgba(C.dim,.45);x.fillText(k==="space"?"":k,kx,ky)})});
+ // hands hovering over home row
+ const hand=(baseX,mirror,ph)=>{const wrx=baseX,wry=y0+kw*3.4;const F=[[-2.2,.9],[-1.1,1.25],[0,1.35],[1.1,1.2],[2.3,.75]];x.strokeStyle=rgba(C.ink,.85);x.fillStyle=C.ink;x.lineWidth=1;
+  const sx=mirror?-1:1;const tips=[];F.forEach(([fx,fl],i)=>{let tipX=wrx+sx*fx*kw*.75,tipY=wry-kw*1.9*fl+Math.sin(ph+i)*1.5;
+   const want=keyPos[lastKey];if(want&&typingPulse>.2){const dx=want[0]-tipX,dy=want[1]-tipY;if(Math.hypot(dx,dy)<kw*2.2){tipX+=dx*typingPulse*.8;tipY+=dy*typingPulse*.8}}
+   const kx=wrx+sx*fx*kw*.45,ky=wry-kw*.9;x.beginPath();x.moveTo(wrx,wry);x.lineTo(kx,ky);x.lineTo((kx+tipX)/2,(ky+tipY)/2-2);x.lineTo(tipX,tipY);x.stroke();x.fillRect(kx-1.5,ky-1.5,3,3);x.fillRect(tipX-1.5,tipY-1.5,3,3);tips.push([kx,ky])});
+  x.beginPath();tips.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.stroke();x.fillRect(wrx-2,wry-2,4,4);
+  x.strokeStyle=rgba(C.line,1);x.strokeRect(wrx-kw*2.6,wry-kw*2.9,kw*5.2,kw*3.15);x.textAlign="left";const lbl=`['hand:${mirror?"R":"L"}'] ${(mirror?my/innerHeight:mx/innerWidth).toFixed(6)}`;x.fillStyle=C.bg;x.fillRect(wrx-kw*2.6,wry-kw*2.9-13,x.measureText(lbl).width+4,12);x.fillStyle=C.dim;x.fillText(`['hand:${mirror?"R":"L"}'] ${(mirror?my/innerHeight:mx/innerWidth).toFixed(6)}`,wrx-kw*2.6,wry-kw*2.9-6);x.textAlign="center"};
+ hand(x0+kw*3.2,false,t/300);hand(x0+kw*10.4,true,t/280);
+ // mouse outline
+ const mxp=x0+kw*16.2,myp=y0+kw*.6,mw=kw*1.5,mh=kw*2.4;x.strokeStyle=rgba(C.ink,.8);x.beginPath();x.roundRect?x.roundRect(mxp,myp,mw,mh,mw/2):x.rect(mxp,myp,mw,mh);x.stroke();
+ x.beginPath();x.moveTo(mxp+mw/2,myp);x.lineTo(mxp+mw/2,myp+mh*.4);x.moveTo(mxp,myp+mh*.4);x.lineTo(mxp+mw,myp+mh*.4);x.stroke();
+ if(mouseFx.l>.05){x.fillStyle=rgba(C.acc,mouseFx.l);x.fillRect(mxp+2,myp+3,mw/2-3,mh*.4-4);mouseFx.l*=.9}
+ if(mouseFx.r>.05){x.fillStyle=rgba(C.acc,mouseFx.r);x.fillRect(mxp+mw/2+1,myp+3,mw/2-3,mh*.4-4);mouseFx.r*=.9}
+ x.fillStyle=mouseFx.wheel>.05?C.acc:C.ink;x.fillRect(mxp+mw/2-1.5,myp+4,3,6);mouseFx.wheel*=.9;
+ x.fillStyle=C.dim;x.textAlign="left";x.fillText(`['mouse'] ${(mx/innerWidth).toFixed(6)}`,mxp+mw+6,myp+6);x.fillText(`${(my/innerHeight).toFixed(6)}`,mxp+mw+6,myp+18)}
+
+function frame(t){
+ if(booted){layout();if(!mobile()){drawFuzz(t);const tg=eyeTarget();const eye=innerWidth>1000?drawEye(t,tg):null;drawOverlay(t,eye,tg);drawKB(t);typingPulse*=.93}
+  if(!$("#viz").hidden)drawCloud(t);tickStats()}
+ requestAnimationFrame(frame)}
+function sizeAll(){F=fit(fz);K=fit(cl);E=fit(ec);O=fit(ov);KB=fit(kbc);buildCloud()}
+const ro=new ResizeObserver(()=>{if(booted)sizeAll()});ro.observe(document.body);
+
+/* ---------- boot: nvim + tracking eye -> ASCII face -> eclipse -> desk ---------- */
+const CODE=[
+ `<span class="kw">import</span> { Engineer }  <span class="kw">from</span> <span class="sv">"./${esc(ME.handle)}"</span>`,
+ `<span class="kw">import</span> { agents }    <span class="kw">from</span> <span class="sv">"~/ai/langgraph"</span>`,
+ `<span class="kw">import</span> { evidence }  <span class="kw">from</span> <span class="sv">"~/ai/rag"</span>`,``,
+ `<span class="kw">function</span> Portfolio() {`,
+ `  <span class="kw">const</span> me = <span class="kw">new</span> Engineer(<span class="sv">"${esc(ME.name)}"</span>)`,
+ `  me.focus = [<span class="sv">"agents"</span>, <span class="sv">"analytics"</span>, <span class="sv">"evals"</span>]`,``,
+ `  <span class="kw">return</span> (`,`    &lt;Desk theme=<span class="sv">"${theme}"</span>&gt;`,
+ `      <span class="cm">// i build the things i want to use</span>`,
+ `      <span class="cm">// and make them explain themselves</span>`,
+ `      &lt;Wheel sections={me.work} /&gt;`,`    &lt;/Desk&gt;`,`  )`,`}`];
+const bfx=$("#bootfx");let BF,bootDone=false,bootCaret=null,bootStage="code",bootT0=0,miniEye=[0,0];
+function bootFrame(t){if(booted||!BF)return;const{x,w,h}=BF;x.clearRect(0,0,w,h);
+ if(bootStage==="code"||bootStage==="face"){ // mini tracking eye top-right with string to caret
+  const ex=w-90,ey=110,R=38;miniEye=[ex,ey];let tx=ex-200,ty=ey+100;if(bootCaret){const b=bootCaret.getBoundingClientRect();tx=b.left+b.width/2;ty=b.top+b.height/2}
+  const ang=Math.atan2(ty-ey,tx-ex);x.font="8px JetBrains Mono, monospace";x.textAlign="center";x.textBaseline="middle";
+  for(let j=-8;j<=8;j++)for(let i=-8;i<=8;i++){const u=i/8,v=j/8,d=u*u+v*v;if(d>1)continue;const pu=Math.cos(ang)*.4,pv=Math.sin(ang)*.4,pd=Math.hypot(u-pu,v-pv);if(pd<.22)continue;x.fillStyle=rgba(C.ink,pd<.5?.95:.35);x.fillText(pd<.5?"#@%*"[(i+j+8)&3]:".:"[(i*j)&1],ex+i*R/8,ey+j*R/8)}
+  x.strokeStyle=rgba(C.ink,.7);brackets(x,ex-R-6,ey-R-6,ex+R+6,ey+R+6,8);x.fillStyle=C.dim;x.textAlign="left";x.fillText(`['pupil:x'] ${Math.cos(ang).toFixed(6)}`,ex-R-6,ey+R+18);x.fillText(`['pupil:y'] ${Math.sin(ang).toFixed(6)}`,ex-R-6,ey+R+30);
+  dashed(x,ex,ey,tx,ty,.6)}
+ if(bootStage==="face"){const el=(t-bootT0)/1000;drawFace(x,w,h,t,Math.min(1,el/1.2))}
+ if(bootStage==="eclipse"){const el=Math.min(1,(t-bootT0)/1700),e=el*el*(3-2*el);
+  // dark disc with radial spikes grows, then shrinks onto the wheel ring
+  const big=Math.hypot(w,h)*.7;let cx,cy,R;
+  if(el<.55){const k=el/.55;cx=w/2;cy=h*.45;R=40+k*k*big}else{const k=(el-.55)/.45,kk=k*k*(3-2*k);const wh=Math.max(300,h-196),Rt=wh*.78,wb=Math.min(300,Math.max(230,w*.21));const tcx=wb*.2-Rt,tcy=46+wh/2;cx=w/2+(tcx-w/2)*kk;cy=h*.45+(tcy-h*.45)*kk;R=big+40+(Rt-big-40)*kk}
+  x.fillStyle=rgba(C.bg,1);x.fillRect(0,0,w,h);ringSpikes(x,cx,cy,R,t,Math.min(260,R*.5),undefined);x.fillStyle=C.bg;x.beginPath();x.arc(cx,cy,R-1,0,7);x.fill();
+  if(el>=1)finishBoot()}
+ requestAnimationFrame(bootFrame)}
+function drawFace(x,w,h,t,k){ // procedural ASCII face with tracking HUD boxes
+ const cx=w*.42,cy=h*.45,S=Math.min(w,h)*.3,cs=7;x.font=`${cs+1}px JetBrains Mono, monospace`;x.textAlign="center";x.textBaseline="middle";const R=" .:-=+*#%@";
+ for(let gy=-S*1.2;gy<S*1.25;gy+=cs*1.25)for(let gx=-S;gx<S;gx+=cs){const u=gx/S,v=gy/S;const head=(u*u)/.62+(v*v)/1.1;if(head>1)continue;
+  if(Math.random()>k)continue;let l=.55-head*.25+.25*Math.max(0,-u*.6);
+  const eyeL=Math.hypot(u+.3,v+.18),eyeR=Math.hypot(u-.3,v+.18);if(eyeL<.16||eyeR<.16)l=.05;else if(eyeL<.24||eyeR<.24)l=.25;
+  if(Math.abs(u)<.06&&v>-.1&&v<.25)l+=.25;if(v>.42&&v<.5&&Math.abs(u)<.28)l=.12;if(v<-.75)l=.35+.2*Math.sin(gx*.3);
+  l+=(Math.random()-.5)*.12;const ch=R[Math.max(0,Math.min(9,Math.round(l*9)))];x.fillStyle=rgba(C.ink,.25+l*.75);x.fillText(ch,cx+gx,cy+gy)}
+ if(k>.7){x.strokeStyle=rgba(C.ink,.8);x.lineWidth=1;[[-.3,-.18],[.3,-.18],[0,.45]].forEach(([u,v],i)=>{const bx=cx+u*S,by=cy+v*S,bs=i===2?S*.32:S*.2;x.strokeRect(bx-bs/2,by-bs/3,bs,bs*.66);x.fillStyle=C.dim;x.textAlign="left";x.fillText(`['${["eye:l","eye:r","mouth"][i]}'] ${(.4+Math.sin(t/400+i)*.1).toFixed(6)}`,bx+bs/2+4,by-bs/3)});
+  dashed(x,miniEye[0],miniEye[1],cx-.3*S,cy-.18*S,.5)}}
+const vimA=$("#vimA"),vstat=$("#vstat");
+async function typeVim(el,lines,speed){for(let l=0;l<lines.length&&!bootDone;l++){el.querySelectorAll(".ln.cur").forEach(e=>e.classList.remove("cur"));const div=document.createElement("div");div.className="ln cur";div.innerHTML=`<i>${l+1}</i><span></span>`;el.appendChild(div);
+  const tmp=document.createElement("span");tmp.innerHTML=lines[l];const txt=tmp.textContent;const sp=div.lastChild;
+  for(let i=0;i<=txt.length;i+=speed){if(bootDone)return;sp.textContent=txt.slice(0,i);sp.insertAdjacentHTML("beforeend",'<span class="caret"></span>');bootCaret=sp.lastChild;pressKey(txt[i]);await sleep(lines[l].includes("cm")?34:11)}sp.innerHTML=lines[l]+'<span class="caret"></span>';bootCaret=sp.lastChild;await sleep(60);sp.innerHTML=lines[l]}}
+async function boot(){
+ if(reduce){finishBoot();return}
+ BF=fit(bfx);requestAnimationFrame(bootFrame);
+ const pr=document.createElement("div");vimA.appendChild(pr);const cmd="~ › nvim ~/portfolio/index.tsx";
+ for(let i=0;i<=cmd.length&&!bootDone;i++){pr.innerHTML=esc(cmd.slice(0,i))+'<span class="caret blk"></span>';bootCaret=pr.lastChild;await sleep(30)}
+ await sleep(300);if(bootDone)return;pr.remove();vstat.innerHTML=`<span class="mode">INSERT</span>~/portfolio/index.tsx<br>:colorscheme ${theme}`;
+ await typeVim(vimA,CODE,3);if(bootDone)return;
+ vstat.innerHTML=`<span class="mode">NORMAL</span>~/portfolio/index.tsx<br>`;const c2=":!./face --track";
+ for(let i=0;i<=c2.length&&!bootDone;i++){vstat.innerHTML=`<span class="mode">NORMAL</span>~/portfolio/index.tsx<br>${esc(c2.slice(0,i))}<span class="caret blk"></span>`;bootCaret=vstat.lastChild;await sleep(40)}
+ if(bootDone)return;bootStage="face";bootT0=performance.now();vimA.style.opacity=".35";await sleep(2300);if(bootDone)return;
+ bootStage="eclipse";bootT0=performance.now()}
+function finishBoot(){if(booted)return;bootDone=true;booted=true;$("#boot").classList.add("gone");sizeAll();go(0)}
+$("#skip").addEventListener("click",finishBoot);
+renderStats();requestAnimationFrame(frame);boot();
+}
+</script>
+</body>
+</html>
